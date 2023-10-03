@@ -57,16 +57,16 @@ fun endChat()
 
 ### Set New Context
 
+This method sets a new context for the chat. which will be sent when the connect is called in the SDK, or on button tap, or when a message is sent, and this variable will be cleared when a successful result is returned.
+
 ```kotlin
 fun setNewContext(context: Map<String, String>)
 ```
 
-This method sets a new context for the chat. which will be sent when the connect is called in the SDK, or on button tap, or when a message is sent, and this variable will be cleared when a successful result is returned,
-
 ### Clear New Context
+
+This method clears the current context that has been set.
 
 ```kotlin
 fun clearNewContext()
 ```
-
-This method clears the current context that has been set.
