@@ -73,7 +73,7 @@ fun clearNewContext()
 
 ### Trigger Dialogue
 
-This message start the chat bot with a pre-defined dialogue.
+This displays the chat bot with a pre-defined dialogue.
 
 ```kotlin
 KindlySDK.launchChat(context=context, triggerDialogueSlug = "trigger_dialogue_id")
