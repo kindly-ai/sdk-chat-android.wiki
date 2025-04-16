@@ -27,4 +27,4 @@ KindlySDK.start(
 )
 ```
 
-For more details on authentication, see [Using Authentication](https://github.com/kindly-ai/kindly-chat-sdk-android/wiki/Using-Authentication). 
+For more details on authentication, see [Using Authentication](https://github.com/kindly-ai/sdk-chat-android/wiki/Using-Authentication). 
