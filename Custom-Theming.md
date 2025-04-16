@@ -15,6 +15,7 @@ val darkTheme = CustomKindlyTheme(
     background = Color.Black,
     botMessageBackground = Color(0xFF333333),          // Dark gray
     botMessageText = Color.White,
+    bubbleButtonBackground = Color(0xFF3700B3),        // Purple
     buttonBackground = Color(0xFFF44336),              // Red
     buttonText = Color.White, 
     userMessageBackground = Color(0xFF4CAF50),         // Green
@@ -22,7 +23,8 @@ val darkTheme = CustomKindlyTheme(
     headerBackground = Color(0xFF1A1A1A),              // Very dark gray
     headerText = Color.White,
     inputBackground = Color(0xFF333333),               // Dark gray
-    inputText = Color.White
+    inputText = Color.White,
+    chatLogElements = Color(0xFFBBBBBB)                // Light gray
     // Add other color properties as needed
 )
 
@@ -39,36 +41,57 @@ KindlySDK.setCustomTheme(
     background = Color.White,
     botMessageBackground = Color(0xFFE8E8E8),          // Light gray
     botMessageText = Color(0xFF333333),                // Dark gray
+    bubbleButtonBackground = Color(0xFF3F51B5),        // Indigo
     buttonBackground = Color(0xFFF44336),              // Red
     buttonText = Color.White,
     userMessageBackground = Color(0xFF4CAF50),         // Green
     userMessageText = Color.White,
     headerBackground = Color(0xFF3F51B5),              // Indigo
-    headerText = Color.White
+    headerText = Color.White,
+    chatLogElements = Color(0xFF808080)                // Gray
     // Only specify the colors you want to customize
 )
 ```
 
 ## Available Theme Properties
 
-The following properties can be customized:
+The theme properties are divided into two categories:
+
+### API-defined Colors (from Kindly settings)
+
+These colors are defined in the Kindly settings (app.kindly.ai) and are fetched with your bot configuration:
 
 | Property | Description |
 |----------|-------------|
 | `background` | Main background color of the chat interface |
 | `botMessageBackground` | Background color for bot message bubbles |
 | `botMessageText` | Text color for bot messages |
+| `bubbleButtonBackground` | Background color for the chat bubble button |
 | `buttonBackground` | Background color for buttons |
 | `buttonOutline` | Outline color for buttons |
 | `buttonText` | Text color for buttons |
+| `chatBubbleText` | Text color for the chat bubble |
 | `chatLogElements` | Color for chat log elements like timestamps |
+| `globalIconsButtonBackground` | Background color for global icons buttons |
 | `headerBackground` | Background color for the header |
 | `headerText` | Text color for the header |
 | `inputBackground` | Background color for the input field |
 | `inputText` | Text color for the input field |
+| `panelBackground` | Background color for panels |
+| `secondaryButtonBackground` | Background color for secondary buttons |
 | `userMessageBackground` | Background color for user message bubbles |
 | `userMessageText` | Text color for user messages |
-| `maintenanceHeaderBackground` | Background color for maintenance header |
+
+### Manually Added Colors
+
+These colors are not defined in the Kindly settings but are used by the SDK for additional UI elements:
+
+| Property | Description |
+|----------|-------------|
+| `buttonSelectedBackground` | Background color for selected buttons |
+| `defaultShadow` | Default shadow color |
+| `inputCursor` | Color for the input cursor |
+| `maintenanceHeaderBackground` | Background color for maintenance alerts |
 
 ## Theme Priority
 
