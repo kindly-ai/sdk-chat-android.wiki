@@ -6,6 +6,17 @@ Enable crash reporting
 KindlySDK.enableCrashReporting = true
 ```
 
+**Note:** To use crash reporting, you must add Sentry as a dependency to your project:
+
+**Gradle (build.gradle):**
+```gradle
+dependencies {
+    implementation 'io.sentry:sentry-android:8.16.0'
+}
+```
+
+Without Sentry installed, the SDK will log a warning message but continue to function normally.
+
 Allow attachments from camera
 
 ```Kotlin
