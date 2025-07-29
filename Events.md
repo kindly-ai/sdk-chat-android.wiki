@@ -10,7 +10,6 @@ The SDK emits the following event types:
 - **`kindly:message`** - New messages (sent/received)
 - **`kindly:buttonclick`** - Button interactions
 - **`kindly:ui`** - UI actions (open, close, end chat, etc.)
-- **`kindly:globalicon`** - Global icon actions
 - **`kindly:state`** - State changes (connection, display status)
 
 ## Basic Usage
@@ -55,7 +54,7 @@ class MyEventHandler {
                     }
                     
                     is KindlyEventDetail.GlobalIcon -> {
-                        println("Global icon action: ${detail.action.type}")
+                        // Note: globalIcon events are not currently implemented in mobile SDKs
                     }
                 }
             }
@@ -363,8 +362,8 @@ enum class KindlyEventType(val value: String) {
     MESSAGE("kindly:message"),
     BUTTON_CLICK("kindly:buttonclick"),
     UI("kindly:ui"),
-    GLOBAL_ICON("kindly:globalicon"),
     STATE("kindly:state")
+    // Note: GLOBAL_ICON is defined but not implemented in mobile SDKs
 }
 ```
 
