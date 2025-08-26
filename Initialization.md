@@ -27,4 +27,20 @@ KindlySDK.start(
 )
 ```
 
-For more details on authentication, see [Using Authentication](https://github.com/kindly-ai/sdk-chat-android/wiki/Using-Authentication). 
+For more details on authentication, see [Using Authentication](https://github.com/kindly-ai/sdk-chat-android/wiki/Using-Authentication).
+
+### Change Language at Runtime
+
+You can change the language after initialization using:
+
+```kotlin
+KindlySDK.setLanguage("lt")  // Change to Lithuanian
+```
+
+This method will:
+- Call the language switch API
+- Update the cached settings
+- Refresh UI translations
+- Notify all UI components of the language change
+
+The language setting will persist across chat sessions until explicitly changed.
