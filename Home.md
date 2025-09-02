@@ -41,3 +41,7 @@
 * [Config](https://github.com/kindly-ai/sdk-chat-android/wiki/Config)
   
   Configure SDK settings including crash reporting and camera/photo permissions
+
+* [WebView Behavior](https://github.com/kindly-ai/sdk-chat-android/wiki/WebView-Behavior)
+  
+  Use web-based chat interface in a WebView for cross-platform consistency
