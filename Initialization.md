@@ -100,3 +100,97 @@ KindlySDK.start(
 ```
 
 **Note:** The behavior type can only be set during SDK initialization and cannot be changed at runtime.
+
+## Bot Switching and Reinitialization
+
+The SDK intelligently handles bot switching and reinitialization scenarios when you call `start()` multiple times with different parameters.
+
+### Automatic Bot Key Switching
+
+When you call `start()` with a **different bot key**, the SDK automatically:
+
+1. **Detects the change**: Compares the new bot key with the current one
+2. **Performs cleanup**: Calls `endChat()` internally to end the current session  
+3. **Resets state**: Clears SDK initialization flags and session data
+4. **Reinitializes**: Connects to the new bot seamlessly
+
+```kotlin
+// First initialization
+KindlySDK.start(application = this, botKey = "bot-key-1")
+KindlySDK.launchChat(context = this)
+
+// Later, switch to different bot - automatic cleanup happens
+KindlySDK.start(application = this, botKey = "bot-key-2")  // SDK handles cleanup internally
+KindlySDK.launchChat(context = this)
+```
+
+### Behavior Type Changes
+
+When you call `start()` with the **same bot key but different behavior type**:
+
+```kotlin
+// Start with native behavior
+KindlySDK.start(
+    application = this,
+    botKey = "YOUR_BOT_KEY", 
+    behaviorType = BehaviorType.NATIVE
+)
+
+// Switch to web behavior with same bot - automatic reinitialization
+KindlySDK.start(
+    application = this,
+    botKey = "YOUR_BOT_KEY", 
+    behaviorType = BehaviorType.WEB
+)
+```
+
+The SDK will automatically disconnect and reinitialize with the new behavior type.
+
+### Connection State Handling
+
+When the SDK is **disconnected** (e.g., after calling `endChat()`), calling `start()` with the same bot key and behavior type will **reconnect**:
+
+```kotlin
+KindlySDK.start(application = this, botKey = "YOUR_BOT_KEY")
+KindlySDK.launchChat(context = this)
+
+// Later, end the chat
+KindlySDK.endChat()
+
+// Reconnect with same bot key - allowed reconnection  
+KindlySDK.start(application = this, botKey = "YOUR_BOT_KEY")  // Reconnects instead of skipping
+KindlySDK.launchChat(context = this)
+```
+
+### Skipping Duplicate Initialization
+
+The SDK **skips initialization** only when all conditions are met:
+- Same bot key
+- Same behavior type
+- **Still connected** (not disconnected)
+
+```kotlin
+KindlySDK.start(application = this, botKey = "YOUR_BOT_KEY", behaviorType = BehaviorType.NATIVE)
+// This second call will be skipped - no changes needed
+KindlySDK.start(application = this, botKey = "YOUR_BOT_KEY", behaviorType = BehaviorType.NATIVE)
+```
+
+### Best Practices for Bot Switching
+
+#### Option 1: Automatic Switching (Recommended)
+```kotlin
+// SDK handles cleanup automatically
+KindlySDK.start(application = this, botKey = "new-bot-key")
+KindlySDK.launchChat(context = this)
+```
+
+#### Option 2: Explicit End-then-Start  
+```kotlin
+// Explicit control over the lifecycle
+KindlySDK.endChat()
+// endChat() completes synchronously, so you can immediately call start()
+KindlySDK.start(application = this, botKey = "new-bot-key")
+KindlySDK.launchChat(context = this)
+```
+
+Both approaches work identically - choose based on your preference for explicit vs automatic lifecycle management.
