@@ -12,7 +12,11 @@
 
 * [End Chat](https://github.com/kindly-ai/sdk-chat-android/wiki/End-Chat)
   
-  Disconnect from the chat service and clear the session context
+  Disconnect from the chat service while preserving SDK initialization state
+
+* [Kill SDK](https://github.com/kindly-ai/sdk-chat-android/wiki/Kill-SDK)
+  
+  Completely terminate the SDK and clear all state - requires reinitialization
 
 * [Events](https://github.com/kindly-ai/sdk-chat-android/wiki/Events)
   

@@ -7,6 +7,14 @@ _clears the context as well_
 KindlySDK.endChat()
 ```
 
+**Important:** The `endChat()` method now **preserves the SDK initialization state**. This means:
+- ✅ The SDK remains initialized and ready for use
+- ✅ You can call `launchChat()` again without needing to call `start()` 
+- ✅ Bot key, authentication, and configuration are preserved
+- ✅ Only the active chat session and context are cleared
+
+If you need to **completely terminate the SDK**, use [`kill()`](https://github.com/kindly-ai/sdk-chat-android/wiki/Kill-SDK) instead.
+
 ### Bot Switching Workflows
 
 When switching between different bots, you have two workflow options:

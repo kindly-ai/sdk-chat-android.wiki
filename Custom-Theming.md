@@ -93,20 +93,42 @@ These colors are not defined in the Kindly settings but are used by the SDK for 
 | `inputCursor` | Color for the input cursor |
 | `maintenanceHeaderBackground` | Background color for maintenance alerts |
 
-## Theme Priority
-
-When setting a custom theme:
-
-1. User-defined theme (set via `setCustomTheme`) takes precedence over any other theme
-2. If no user theme is set, the theme from Kindly settings (configured in app.kindly.ai) will be used
-3. If neither is available, the default SDK theme will be applied
-
 ## Clearing Custom Theme
 
 To clear a custom theme and revert to the default or API-provided theme:
 
 ```kotlin
 KindlySDK.clearCustomTheme()
+```
+
+This will:
+- ✅ Remove any user-defined custom theme
+- ✅ Revert to the theme from Kindly settings (if available)
+- ✅ Fall back to the default SDK theme if no API theme exists
+- ✅ Apply changes immediately to any displayed chat interface
+
+## Theme Priority
+
+When setting a custom theme:
+
+1. **User-defined theme** (set via `setCustomTheme`) takes precedence over any other theme
+2. **API theme** (from Kindly settings configured in app.kindly.ai) is used if no user theme is set
+3. **Default SDK theme** is applied if neither user nor API themes are available
+
+### Theme Priority Examples
+
+```kotlin
+// Set a custom theme (highest priority)
+KindlySDK.setCustomTheme(
+    background = Color.Black,
+    botMessageBackground = Color(0xFF333333)
+)
+
+// Later, clear custom theme to use API theme
+KindlySDK.clearCustomTheme()  // Reverts to API or default theme
+
+// Set custom theme again (overrides API theme)
+KindlySDK.setCustomTheme(background = Color.White)
 ```
 
 ## Implementation in App.kt
