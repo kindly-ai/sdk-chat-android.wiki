@@ -45,3 +45,11 @@
 * [Config](https://github.com/kindly-ai/sdk-chat-android/wiki/Config)
   
   Configure SDK settings including crash reporting and camera/photo permissions
+
+* [URL Schemes](https://github.com/kindly-ai/sdk-chat-android/wiki/URL-Schemes)
+  
+  Handle deep links to open the chat and trigger dialogues via custom URL schemes
+
+* [Link Interception](https://github.com/kindly-ai/sdk-chat-android/wiki/Link-Interception)
+  
+  Intercept and customize link handling for links clicked within the SDK
