@@ -1,3 +1,23 @@
+### Prerequisites
+
+The Kindly SDK uses `java.time` APIs internally. To support devices running Android API < 26, your app must enable core library desugaring.
+
+Add the following to your app-level `build.gradle`:
+
+```gradle
+android {
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+}
+```
+
+Without this, your app will crash on devices running Android 7.x and below when the SDK attempts to use `java.time` classes like `Instant` and `ZonedDateTime`.
+
 ### Initialize the SDK
 
 The first step to use the Kindly SDK is to initialize it with your bot key:
